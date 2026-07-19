@@ -54,4 +54,9 @@ class TicketPolicy
     {
         return $user->isStaff() || $ticket->requester_id === $user->id;
     }
+
+    public function reassign(User $user, Ticket $ticket): bool
+    {
+        return (!$ticket->status->isTerminal() && $user->role === UserRole::Agent) && (is_null($ticket->assignee_id) || $ticket->assignee_id === $user->id);
+    }
 }

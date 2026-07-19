@@ -17,7 +17,7 @@ class TicketAssignmentController extends Controller
 {
     public function __invoke(Request $request, Ticket $ticket, AssignTicket $action): RedirectResponse
     {
-        $this->authorize('update', $ticket);
+        $this->authorize('reassign', $ticket);
 
         $validated = $request->validate([
             'assignee_id' => ['nullable', 'integer', Rule::exists('users', 'id')],
