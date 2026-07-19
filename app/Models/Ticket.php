@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
+use App\Enums\TicketSource;
 use Database\Factories\TicketFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,6 +31,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $last_activity_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ * @property TicketSource $source
  * @property-read Category $category
  * @property-read User $requester
  * @property-read User|null $assignee
@@ -42,6 +44,7 @@ use Illuminate\Support\Carbon;
     'category_id',
     'requester_id',
     'assignee_id',
+    'source',
 ])]
 class Ticket extends Model
 {
@@ -53,6 +56,7 @@ class Ticket extends Model
         return [
             'status' => TicketStatus::class,
             'priority' => TicketPriority::class,
+            'source' => TicketSource::class,
             'first_responded_at' => 'datetime',
             'resolved_at' => 'datetime',
             'last_activity_at' => 'datetime',
@@ -71,7 +75,7 @@ class Ticket extends Model
 
         // Derive the human reference from the primary key once it exists.
         static::created(function (Ticket $ticket): void {
-            $ticket->reference = 'TKT-'.str_pad((string) $ticket->id, 5, '0', STR_PAD_LEFT);
+            $ticket->reference = 'TKT-' . str_pad((string) $ticket->id, 5, '0', STR_PAD_LEFT);
             $ticket->saveQuietly();
         });
     }
@@ -131,7 +135,7 @@ class Ticket extends Model
     public function scopeSearch(Builder $query, ?string $term): void
     {
         $query->when(filled($term), function (Builder $query) use ($term): void {
-            $like = '%'.str_replace(['%', '_'], ['\%', '\_'], (string) $term).'%';
+            $like = '%' . str_replace(['%', '_'], ['\%', '\_'], (string) $term) . '%';
 
             $query->where(function (Builder $query) use ($like): void {
                 $query->where('reference', 'like', $like)
@@ -147,7 +151,7 @@ class Ticket extends Model
     {
         $query->when(
             $status && TicketStatus::tryFrom($status),
-            fn (Builder $query) => $query->where('status', $status),
+            fn(Builder $query) => $query->where('status', $status),
         );
     }
 
@@ -158,7 +162,7 @@ class Ticket extends Model
     {
         $query->when(
             $priority && TicketPriority::tryFrom($priority),
-            fn (Builder $query) => $query->where('priority', $priority),
+            fn(Builder $query) => $query->where('priority', $priority),
         );
     }
 
@@ -167,7 +171,7 @@ class Ticket extends Model
      */
     public function scopeCategory(Builder $query, ?int $categoryId): void
     {
-        $query->when($categoryId, fn (Builder $query) => $query->where('category_id', $categoryId));
+        $query->when($categoryId, fn(Builder $query) => $query->where('category_id', $categoryId));
     }
 
     /**

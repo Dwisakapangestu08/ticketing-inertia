@@ -5,7 +5,11 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardBody, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Select, Textarea } from '@/components/ui/Field';
 import { Icon } from '@/components/ui/icons';
-import { PriorityBadge, StatusBadge } from '@/components/tickets/badges';
+import {
+    PriorityBadge,
+    StatusBadge,
+    SourceBadge,
+} from '@/components/tickets/badges';
 import { formatDateTime, formatRelative } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import AppLayout from '@/layouts/AppLayout';
@@ -61,6 +65,7 @@ export default function TicketShow({ ticket, agents, statusOptions }) {
                             </span>
                             <StatusBadge status={ticket.status} />
                             <PriorityBadge priority={ticket.priority} />
+                            <SourceBadge source={ticket.source} />
                         </div>
                         <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
                             {ticket.subject}

@@ -19,3 +19,8 @@ export function PriorityBadge({ priority }) {
     if (!priority) return null;
     return <Badge tone={priority.color}>{priority.label}</Badge>;
 }
+
+export function SourceBadge({ source }) {
+    if (!source) return null;
+    return <Badge tone="slate">{source.label}</Badge>;
+}

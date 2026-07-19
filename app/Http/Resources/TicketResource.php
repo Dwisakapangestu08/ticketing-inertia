@@ -44,6 +44,8 @@ class TicketResource extends JsonResource
                 'delete' => $request->user()?->can('delete', $this->resource) ?? false,
                 'comment' => $request->user()?->can('comment', $this->resource) ?? false,
             ],
+
+            'source' => $this->source->toArray(),
         ];
     }
 }

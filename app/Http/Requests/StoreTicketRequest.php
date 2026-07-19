@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\TicketPriority;
+use App\Enums\TicketSource;
 use App\Models\Ticket;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,6 +29,7 @@ class StoreTicketRequest extends FormRequest
             'priority' => ['required', Rule::enum(TicketPriority::class)],
             'tags' => ['array'],
             'tags.*' => ['integer', Rule::exists('tags', 'id')],
+            'source' => ['required', Rule::enum(TicketSource::class)],
         ];
     }
 }

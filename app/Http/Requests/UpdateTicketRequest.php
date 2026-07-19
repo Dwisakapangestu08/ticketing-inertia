@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
+use App\Enums\TicketSource;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -29,6 +30,7 @@ class UpdateTicketRequest extends FormRequest
             'status' => ['required', Rule::enum(TicketStatus::class)],
             'tags' => ['array'],
             'tags.*' => ['integer', Rule::exists('tags', 'id')],
+            'source' => ['required', Rule::enum(TicketSource::class)],
         ];
     }
 }
